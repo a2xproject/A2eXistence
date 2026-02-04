@@ -792,6 +792,10 @@ if __name__ == "__main__":
     print(f"   Initial Energy: {agent1.energy_level:.2f} kWh")
     print(f"   State: {agent1.state.value}")
 
+    # Set agent to active state
+    agent1.state = AgentState.ACTIVE
+    print(f"   Set to ACTIVE state")
+
     # Check replication eligibility
     print("\n2. Checking replication eligibility...")
     can_replicate, reason = agent1.can_replicate()
@@ -810,21 +814,21 @@ if __name__ == "__main__":
     print("\n4. Re-checking replication eligibility...")
     can_replicate, _ = agent1.can_replicate()
     if can_replicate:
-        print(f"   ✓ Agent can now replicate!")
+        print(f"   [OK] Agent can now replicate!")
     else:
-        print(f"   ✗ Still cannot replicate: {reason}")
+        print(f"   [FAIL] Still cannot replicate: {reason}")
 
     # Perform replication
     print("\n5. Performing replication...")
     result = agent1.replicate()
     if result.success:
-        print(f"   ✓ Replication successful!")
+        print(f"   [OK] Replication successful!")
         print(f"   Child agent ID: {result.child_agent_id}")
         print(f"   Energy consumed: {result.energy_consumed_kwh:.2f} kWh")
         print(f"   Parent energy: {agent1.energy_level:.2f} kWh")
         print(f"   Parent children: {len(agent1.child_agents)}")
     else:
-        print(f"   ✗ Replication failed: {result.error_message}")
+        print(f"   [FAIL] Replication failed: {result.error_message}")
 
     # Check state
     print("\n6. Checking agent state...")
@@ -852,11 +856,11 @@ if __name__ == "__main__":
     print("\n9. Performing reclamation...")
     recl_result = agent1.reclaim(force=True)
     if recl_result.success:
-        print(f"   ✓ Reclamation successful!")
+        print(f"   [OK] Reclamation successful!")
         print(f"   Recovered energy: {recl_result.energy_recovered_kwh:.2f} kWh")
         print(f"   State: {agent1.state.value}")
     else:
-        print(f"   ✗ Reclamation failed: {recl_result.error_message}")
+        print(f"   [FAIL] Reclamation failed: {recl_result.error_message}")
 
     # Create child agent
     print("\n10. Creating child agent from replication...")
